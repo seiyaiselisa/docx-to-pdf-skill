@@ -58,10 +58,10 @@ on saveAsPDF(docxPOSIX, pdfPOSIX)
 
 	tell application "Microsoft Word"
 		activate
-		delay 1
+		delay 3
 		close every document without saving
 		open docxHFS
-		delay 2
+		delay 4
 		try
 			save as document 1 file name pdfHFS file format (format PDF)
 		on error eMsg number eNum
@@ -70,7 +70,7 @@ on saveAsPDF(docxPOSIX, pdfPOSIX)
 			end try
 			error "Word save as エラー: " & eMsg & " (" & eNum & ")"
 		end try
-		delay 1
+		delay 2
 		close every document without saving
 	end tell
 
